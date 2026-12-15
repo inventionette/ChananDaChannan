@@ -37,7 +37,6 @@ interface FormData {
 }
 
 export function ApplicationPage() {
-  const applicationsOpen = false;
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -189,37 +188,11 @@ return (
             </figcaption>
           </figure>
 
-          {!applicationsOpen && (
-            <div
-              role="status"
-              className="mb-12 border border-amber-200 border-l-4 border-l-amber-700 bg-amber-50/70 px-6 py-5 sm:px-8"
-            >
-              <h2
-                className="mb-2 text-2xl text-gray-900"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              >
-                Applications Are Not Currently Open
-              </h2>
-              <p
-                className="text-sm leading-6 text-gray-700 sm:text-base"
-                style={{ fontFamily: "'Work Sans', sans-serif" }}
-              >
-                The submission period for this scholarship is currently closed.
-                Please check this page for updates about the next application
-                period.
-              </p>
-            </div>
-          )}
-
           <motion.form
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            onSubmit={
-              applicationsOpen
-                ? handleSubmit(onSubmit)
-                : (event) => event.preventDefault()
-            }
+            onSubmit={handleSubmit(onSubmit)}
             className="space-y-8"
           >
           {/* Honeypot: leave empty; hidden from real applicants */}
@@ -1923,8 +1896,7 @@ return (
             )}
           </div>
 
-          {applicationsOpen && (
-            <div className="flex justify-end pt-4">
+          <div className="flex justify-end pt-4">
 
               <button
 
@@ -1941,7 +1913,6 @@ return (
               </button>
 
             </div>
-          )}
 
           </motion.form>
 
